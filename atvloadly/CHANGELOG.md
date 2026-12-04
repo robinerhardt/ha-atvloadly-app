@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.8-1
+
+<!-- Release notes generated using configuration in .github/release.yml at 43ddf7ae73a87a691f28031ffb20da485f3495e1 -->
+
+## What's Changed
+### ⬆️ Dependency updates
+* ⬆️ Update atvloadly release to v0.8.8 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/21
+
+
+**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.7-1...v0.8.8-1
+
 ## 0.8.7-1
 
 <!-- Release notes generated using configuration in .github/release.yml at 5f46ee7062f74c7207a2c43e745cf4e42b51e41d -->
