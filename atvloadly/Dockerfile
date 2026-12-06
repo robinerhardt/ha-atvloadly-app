@@ -17,7 +17,9 @@ ENV SERVICE_PORT="5533" \
 
 # atvloadly's Linux discovery implementation talks to Avahi through D-Bus.
 # Keep both services inside the container instead of exposing the host D-Bus.
-RUN apt-get update \
+RUN chmod 1777 /tmp \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         avahi-daemon \
         dbus python3 python3-yaml \
