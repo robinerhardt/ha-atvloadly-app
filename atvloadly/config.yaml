@@ -1,8 +1,8 @@
 name: atvloadly
-version: "0.8.8-2"
+version: "0.8.8-3"
 slug: atvloadly
 description: Sideload and automatically refresh apps on an Apple TV
-url: https://github.com/robinerhardt/home-assistant-atvloadly-app
+url: https://github.com/robinerhardt/ha-atvloadly-app
 arch:
   - aarch64
   - amd64
@@ -10,14 +10,8 @@ startup: services
 init: false
 stage: experimental
 
-# Multicast DNS must see the physical LAN interface. Port mappings are ignored
-# in host-network mode; the entry is retained so Supervisor can render the Web
-# UI link and describe the fixed listening port.
+# Host networking is required for LAN discovery; Docker port mapping has no effect.
 host_network: true
-ports:
-  5533/tcp: 5533
-ports_description:
-  5533/tcp: atvloadly Web UI and API (trusted LAN only)
 webui: http://[HOST]:[PORT:5533]
 
 # Expose only the editable atvloadly config through the app-specific
@@ -32,3 +26,9 @@ map:
 # API access. Supervisor's secure defaults remain in effect.
 privileged: []
 panel_icon: mdi:apple
+
+# Preserve upstream file configuration unless the user explicitly overrides it.
+options:
+  zeroconf: config
+schema:
+  zeroconf: list(config|enabled|disabled)

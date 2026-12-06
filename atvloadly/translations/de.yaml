@@ -1,0 +1,4 @@
+configuration:
+  zeroconf:
+    name: Automatische Geräteerkennung
+    description: Einstellung aus der Konfigurationsdatei übernehmen, Bonjour aktivieren oder für manuelle IP-Kopplung deaktivieren.

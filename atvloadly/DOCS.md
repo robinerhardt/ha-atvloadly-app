@@ -1,6 +1,6 @@
 # atvloadly for Home Assistant OS
 
-An unofficial wrapper for [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly). See the [repository documentation](https://github.com/robinerhardt/home-assistant-atvloadly-app) for installation, maintenance, and upstream credits.
+An unofficial wrapper for [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly). See the [repository documentation](https://github.com/robinerhardt/ha-atvloadly-app) for installation, maintenance, and upstream credits.
 
 This app runs the pinned atvloadly release with a private D-Bus and a
 query-only Avahi service. This allows atvloadly to discover Apple TVs on the
@@ -15,6 +15,10 @@ same local network through Bonjour/mDNS.
 4. Install a compatible tvOS IPA using a dedicated Apple Account (two-factor authentication may be required), or use an external signing certificate and matching tvOS provisioning profile. External-certificate-signed apps do not refresh automatically.
 
 The web UI is available at `http://<HOME_ASSISTANT_IP>:5533`.
+
+## Configuration
+
+In the Home Assistant Configuration tab, set `zeroconf` to `config` (respect the upstream YAML setting), `enabled` (force automatic discovery) or `disabled` (manual IP pairing; no private discovery services). Restart after saving. Port 5533 is fixed because the app uses host networking.
 
 ## Configuration file
 
