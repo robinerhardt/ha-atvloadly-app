@@ -237,7 +237,7 @@ image and digest remain pinned in `atvloadly/Dockerfile` to pin the upstream app
 
 The upstream application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly). Its source and [AGPL-3.0 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE) are available upstream; the precise image version and digest are recorded in [the Dockerfile](atvloadly/Dockerfile). Thanks also to the upstream [Impactor](https://github.com/claration/Impactor), [idevice](https://github.com/jkcoxson/idevice), [usbmuxd2](https://github.com/tihmstar/usbmuxd2) and Home Assistant communities. This repository provides the Home Assistant packaging and startup scripts. No separate wrapper license has been declared yet.
 
-The app icon and logo are sourced unchanged from [atvloadly v0.8.8](https://github.com/bitxeno/atvloadly/tree/v0.8.8) (`web/static/public/apple-touch-icon.png` and `docs/preview/logo.png`).
+The app icon and logo both use the original [atvloadly v0.8.8 logo](https://github.com/bitxeno/atvloadly/blob/v0.8.8/docs/preview/logo.png), unchanged, for consistent branding in Home Assistant.
 
 ## Project scope
 
