@@ -1,0 +1,4 @@
+configuration:
+  zeroconf:
+    name: Automatic device discovery
+    description: Respect the upstream configuration, explicitly enable Bonjour discovery, or disable it for manual IP pairing.

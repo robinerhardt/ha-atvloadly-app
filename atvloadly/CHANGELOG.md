@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.8-3
+
+- Update repository URLs following the rename to `ha-atvloadly-app`.
+- Include upstream app icon and logo.
+- Add a Home Assistant configuration option for discovery; remove the ineffective host-network port mapping.
+- Preserve the upstream version, app slug and runtime data paths.
+
 ## 0.8.8-2
 
 - Use Docker's native TCP health check instead of the legacy app watchdog URL.
@@ -14,10 +21,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.8 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/21
+* ⬆️ Update atvloadly release to v0.8.8 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/21
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.7-1...v0.8.8-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.7-1...v0.8.8-1
 
 ## 0.8.7-1
 
@@ -25,10 +32,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.7 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/20
+* ⬆️ Update atvloadly release to v0.8.7 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/20
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.6-1...v0.8.7-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.6-1...v0.8.7-1
 
 ## 0.8.6-1
 
@@ -36,10 +43,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.6 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/19
+* ⬆️ Update atvloadly release to v0.8.6 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/19
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.5-1...v0.8.6-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.5-1...v0.8.6-1
 
 ## 0.8.5-1
 
@@ -47,10 +54,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.5 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/18
+* ⬆️ Update atvloadly release to v0.8.5 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/18
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.4-1...v0.8.5-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.4-1...v0.8.5-1
 
 ## 0.8.4-1
 
@@ -58,10 +65,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.4 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/17
+* ⬆️ Update atvloadly release to v0.8.4 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/17
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.3-1...v0.8.4-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.3-1...v0.8.4-1
 
 ## 0.8.3-1
 
@@ -69,10 +76,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.3 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/16
+* ⬆️ Update atvloadly release to v0.8.3 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/16
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.2-1...v0.8.3-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.2-1...v0.8.3-1
 
 ## 0.8.2-1
 
@@ -80,10 +87,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.2 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/15
+* ⬆️ Update atvloadly release to v0.8.2 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/15
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.1-1...v0.8.2-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.1-1...v0.8.2-1
 
 ## 0.8.1-1
 
@@ -91,10 +98,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.1 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/14
+* ⬆️ Update atvloadly release to v0.8.1 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/14
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.8.0-1...v0.8.1-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.0-1...v0.8.1-1
 
 ## 0.8.0-1
 
@@ -102,10 +109,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.8.0 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/13
+* ⬆️ Update atvloadly release to v0.8.0 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/13
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.7.4-1...v0.8.0-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.7.4-1...v0.8.0-1
 
 ## 0.7.4-1
 
@@ -113,10 +120,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.7.4 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/12
+* ⬆️ Update atvloadly release to v0.7.4 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/12
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.7.3-1...v0.7.4-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.7.3-1...v0.7.4-1
 
 ## 0.7.3-1
 
@@ -124,10 +131,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.7.3 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/11
+* ⬆️ Update atvloadly release to v0.7.3 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/11
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.7.2-1...v0.7.3-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.7.2-1...v0.7.3-1
 
 ## 0.7.2-1
 
@@ -135,10 +142,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.7.2 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/10
+* ⬆️ Update atvloadly release to v0.7.2 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/10
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.7.1-1...v0.7.2-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.7.1-1...v0.7.2-1
 
 ## 0.7.1-1
 
@@ -146,10 +153,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.7.1 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/9
+* ⬆️ Update atvloadly release to v0.7.1 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/9
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.6.4-1...v0.7.1-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.6.4-1...v0.7.1-1
 
 ## 0.6.4-1
 
@@ -157,10 +164,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.6.4 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/8
+* ⬆️ Update atvloadly release to v0.6.4 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/8
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.6.3-1...v0.6.4-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.6.3-1...v0.6.4-1
 
 ## 0.6.3-1
 
@@ -168,10 +175,10 @@
 
 ## What's Changed
 ### ⬆️ Dependency updates
-* ⬆️ Update atvloadly release to v0.6.3 by @renovate[bot] in https://github.com/robinerhardt/home-assistant-atvloadly-app/pull/7
+* ⬆️ Update atvloadly release to v0.6.3 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/7
 
 
-**Full Changelog**: https://github.com/robinerhardt/home-assistant-atvloadly-app/compare/v0.6.2-1...v0.6.3-1
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.6.2-1...v0.6.3-1
 
 ## 0.6.2-1
 

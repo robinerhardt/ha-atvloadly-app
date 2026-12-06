@@ -53,6 +53,20 @@ chmod 0444 /etc/machine-id
 mkdir -p /var/lib/dbus
 ln -sfn /etc/machine-id /var/lib/dbus/machine-id
 
+# Home Assistant writes validated options to /data/options.json.
+# The upstream config file remains untouched; explicit UI choices override it.
+discovery_mode=config
+if [[ -f /data/options.json ]]; then
+    discovery_mode="$(jq -er '.zeroconf // "config"' /data/options.json)"
+fi
+case "$discovery_mode" in
+    config) unset ZEROCONF_ENABLED ;;
+    enabled) export ZEROCONF_ENABLED=true ;;
+    disabled) export ZEROCONF_ENABLED=false ;;
+    *) log "Invalid zeroconf option"; exit 1 ;;
+esac
+
+if [[ "$discovery_mode" != disabled ]]; then
 log "Starting private system D-Bus"
 dbus-daemon --system --nofork --nopidfile &
 DBUS_PID="$!"
@@ -93,13 +107,20 @@ if [[ ! -s /run/avahi-daemon/pid ]]; then
     exit 1
 fi
 
+else
+    log "Automatic device discovery disabled; use manual IP pairing"
+fi
+
 export SERVICE_PORT=5533
 log "Starting atvloadly on TCP port ${SERVICE_PORT}"
 /entrypoint.sh &
 ATVLOADLY_PID="$!"
 
 set +e
-wait -n "${DBUS_PID}" "${AVAHI_PID}" "${ATVLOADLY_PID}"
+pids=("${ATVLOADLY_PID}")
+[[ -z "${DBUS_PID}" ]] || pids+=("${DBUS_PID}")
+[[ -z "${AVAHI_PID}" ]] || pids+=("${AVAHI_PID}")
+wait -n "${pids[@]}"
 EXIT_STATUS="$?"
 set -e
 

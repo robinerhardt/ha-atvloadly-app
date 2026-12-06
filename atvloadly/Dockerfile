@@ -9,7 +9,7 @@ LABEL \
     io.hass.type="app" \
     io.hass.arch="${BUILD_ARCH}" \
     org.opencontainers.image.title="atvloadly Home Assistant App" \
-    org.opencontainers.image.source="https://github.com/robinerhardt/home-assistant-atvloadly-app"
+    org.opencontainers.image.source="https://github.com/robinerhardt/ha-atvloadly-app"
 
 ENV SERVICE_PORT="5533" \
     DBUS_SYSTEM_BUS_ADDRESS="unix:path=/run/dbus/system_bus_socket" \
@@ -20,7 +20,7 @@ ENV SERVICE_PORT="5533" \
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         avahi-daemon \
-        dbus \
+        dbus jq \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 

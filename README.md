@@ -1,7 +1,11 @@
 # atvloadly for Home Assistant
 
-[![Release](https://img.shields.io/github/v/release/robinerhardt/home-assistant-atvloadly-app?label=app%20release)](https://github.com/robinerhardt/home-assistant-atvloadly-app/releases/latest)
-[![Validate](https://github.com/robinerhardt/home-assistant-atvloadly-app/actions/workflows/validate.yml/badge.svg)](https://github.com/robinerhardt/home-assistant-atvloadly-app/actions/workflows/validate.yml)
+<p align="center">
+  <img src="atvloadly/logo.png" alt="atvloadly logo" width="180">
+</p>
+
+[![Release](https://img.shields.io/github/v/release/robinerhardt/ha-atvloadly-app?label=app%20release)](https://github.com/robinerhardt/ha-atvloadly-app/releases/latest)
+[![Validate](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml/badge.svg)](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml)
 [![Home Assistant OS](https://img.shields.io/badge/Home%20Assistant-OS-blue?logo=homeassistant)](https://www.home-assistant.io/)
 [![Architectures](https://img.shields.io/badge/architecture-amd64%20%7C%20aarch64-blue)](#compatibility)
 
@@ -34,7 +38,7 @@ Sideload and refresh tvOS apps from your Home Assistant server. This unofficial 
 
 ### One-click installation
 
-[![Open your Home Assistant instance and add this app repository.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Frobinerhardt%2Fhome-assistant-atvloadly-app)
+[![Open your Home Assistant instance and add this app repository.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Frobinerhardt%2Fha-atvloadly-app)
 
 After adding the repository:
 
@@ -57,7 +61,7 @@ If the button does not work:
 3. Add:
 
    ```text
-   https://github.com/robinerhardt/home-assistant-atvloadly-app
+   https://github.com/robinerhardt/ha-atvloadly-app
    ```
 
 4. Close the dialog and refresh the app store.
@@ -75,6 +79,22 @@ If the button does not work:
 For external-certificate signing, automatic refresh is not available; apps expire according to the certificate and profile. See the [upstream certificate guide](https://github.com/bitxeno/atvloadly/blob/v0.8.8/docs/external-certificate.md).
 
 ## Configuration and data
+
+The **Configuration** tab exposes the `zeroconf` option:
+
+| Value | Behavior |
+| --- | --- |
+| `config` (default) | Preserve the upstream YAML discovery setting; the wrapper starts its private discovery services. |
+| `enabled` | Explicitly enable automatic Bonjour/mDNS discovery. |
+| `disabled` | Disable automatic discovery and skip private D-Bus/Avahi startup; use manual IP pairing. |
+
+Save and restart the app after changing this setting. TCP port 5533 is fixed because host networking is used; the ineffective port-mapping field has been removed. The Open Web UI link continues to use port 5533.
+
+Other upstream settings (such as `log.level`, `log.access_log`, or Developer Disk Image sources) remain in the editable YAML file. Storage and signing key paths should normally be left unchanged.
+
+> [!NOTE]
+> The repository was renamed from `home-assistant-atvloadly-app` to `ha-atvloadly-app`. Existing installs using the old URL may have a different Supervisor app ID. Back up the app before changing repositories; do not uninstall the existing app until its data migration has been verified.
+
 
 The app creates a user-editable atvloadly configuration file here:
 
@@ -118,7 +138,7 @@ Versions use the format `<atvloadly-version>-<app-revision>`. For example:
 
 See the [atvloadly changelog](https://github.com/bitxeno/atvloadly/releases)
 for the actual upstream changes, or the
-[Home Assistant app releases](https://github.com/robinerhardt/home-assistant-atvloadly-app/releases)
+[Home Assistant app releases](https://github.com/robinerhardt/ha-atvloadly-app/releases)
 for wrapper-specific changes.
 
 ## Troubleshooting
@@ -216,6 +236,8 @@ image and digest remain pinned in `atvloadly/Dockerfile` to pin the upstream app
 ## Acknowledgments and licensing
 
 The upstream application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly). Its source and [AGPL-3.0 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE) are available upstream; the precise image version and digest are recorded in [the Dockerfile](atvloadly/Dockerfile). Thanks also to the upstream [Impactor](https://github.com/claration/Impactor), [idevice](https://github.com/jkcoxson/idevice), [usbmuxd2](https://github.com/tihmstar/usbmuxd2) and Home Assistant communities. This repository provides the Home Assistant packaging and startup scripts. No separate wrapper license has been declared yet.
+
+The app icon and logo are sourced unchanged from [atvloadly v0.8.8](https://github.com/bitxeno/atvloadly/tree/v0.8.8) (`web/static/public/apple-touch-icon.png` and `docs/preview/logo.png`).
 
 ## Project scope
 
