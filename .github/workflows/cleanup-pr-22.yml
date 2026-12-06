@@ -1,0 +1,28 @@
+name: Clean up merged documentation branch
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup-pr-22.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: docs/modernize-readme
+      EXPECTED_SHA: f0e991f764f4c7058f116219f3acc6edecf1f067
+      MERGE_SHA: 3cad16c0b2fbd972d5d6182240eef0bfc42d6f2b
+    steps:
+      - name: Delete only the verified merged branch
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/22" --jq .merged)" = true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/22" --jq .merge_commit_sha)" = "$MERGE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/22" --jq .head.sha)" = "$EXPECTED_SHA"
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" --jq .object.sha)"
+          test "$sha" = "$EXPECTED_SHA"
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH"
