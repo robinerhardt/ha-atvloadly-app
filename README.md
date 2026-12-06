@@ -178,6 +178,9 @@ Assistant app store:
 
 ## Technical details
 
+The wrapper uses a native Docker TCP health check on port 5533. Home Assistant's optional Watchdog can restart an unhealthy app; upstream expired signing status does not cause a restart. Security settings not explicitly requested in the app manifest retain Supervisor defaults.
+
+
 ### Network and ports
 
 - **TCP 5533:** web UI, API, WebSockets, and MCP endpoint.
@@ -197,9 +200,7 @@ Assistant app store:
 | AppArmor | `true` | Standard container isolation remains enabled. |
 | Ingress | `false` | The upstream frontend uses absolute `/api` and `/ws` paths and does not work reliably under an Ingress subpath. |
 
-The upstream Docker example requests `seccomp:unconfined`. Home Assistant
-Supervisor already starts app containers with this setting, so protection mode
-does not need to be disabled and `full_access` is not required. The upstream
+The upstream Docker example requests `seccomp:unconfined`. The CI startup test uses that setting; the wrapper does not request full access or require disabling Home Assistant protection mode. Supervisor behavior should still be verified on a real HA OS installation. The upstream
 `usbmuxd2` process runs with `--nousb`; no USB devices are passed through.
 
 ## Automated maintenance
