@@ -1,16 +1,33 @@
 # atvloadly
 
-A Home Assistant OS wrapper for the pinned atvloadly release with a private
-D-Bus, a query-only Avahi/mDNS service, and persistent storage under `/data`.
-The editable `config.yaml` is exposed separately through the app-specific
-`addon_configs` directory; credentials and runtime data remain private.
+[![Latest app release](https://img.shields.io/github/v/release/robinerhardt/ha-atvloadly-app?label=app%20release)](https://github.com/robinerhardt/ha-atvloadly-app/releases/latest)
+[![Upstream release](https://img.shields.io/github/v/release/bitxeno/atvloadly?label=upstream)](https://github.com/bitxeno/atvloadly/releases)
+[![Build and validation](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml)
+[![Maintainer](https://img.shields.io/badge/maintainer-robinerhardt-blue)](https://github.com/robinerhardt)
+![Supports aarch64](https://img.shields.io/badge/aarch64-yes-green.svg)
+![Supports amd64](https://img.shields.io/badge/amd64-yes-green.svg)
 
-The app supports `aarch64` for Raspberry Pi systems running 64-bit Home
-Assistant OS, as well as `amd64`. Upstream does not provide `armv7` builds.
+Sideload and automatically refresh eligible tvOS apps from your Home Assistant server. Pair your Apple TV over the local network and manage apps, signing accounts and certificates using the atvloadly web interface.
 
-The web UI listens on TCP port 5533. It does not include Home Assistant
-authentication and must only be reachable from a trusted LAN. Do not configure
-an internet-facing port forward.
+This unofficial Home Assistant OS app packages [atvloadly by bitxeno](https://github.com/bitxeno/atvloadly). It is maintained independently by [Robin Erhardt](https://github.com/robinerhardt).
 
-See `DOCS.md` and the repository-level `README.md` for installation,
-permissions, security, and troubleshooting details.
+## Project links
+
+- [Home Assistant app repository](https://github.com/robinerhardt/ha-atvloadly-app) — source code, installation and documentation.
+- [Original atvloadly project](https://github.com/bitxeno/atvloadly) — upstream features and development.
+- [App releases and changelog](https://github.com/robinerhardt/ha-atvloadly-app/releases) — Home Assistant wrapper updates.
+- [Report an app issue](https://github.com/robinerhardt/ha-atvloadly-app/issues) — packaging, configuration or startup problems.
+
+## Features
+
+- Local Apple TV discovery using Bonjour/mDNS, with optional manual-IP mode.
+- Automatic refresh for eligible Apple Account-signed apps.
+- Support for external signing certificates and multiple signing accounts.
+- Persistent configuration, pairing and signing data.
+- Support for 64-bit ARM and AMD/Intel systems.
+
+## Security
+
+The web interface runs on TCP port 5533 and has no authentication of its own. Restrict it to trusted local clients; never expose it directly to the internet.
+
+See the **Documentation** tab for usage, configuration, backups and troubleshooting. The release badges indicate the latest published versions, not necessarily the version installed on this device.

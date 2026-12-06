@@ -1,5 +1,16 @@
 # atvloadly for Home Assistant OS
 
+[![Latest app release](https://img.shields.io/github/v/release/robinerhardt/ha-atvloadly-app?label=app%20release)](https://github.com/robinerhardt/ha-atvloadly-app/releases/latest)
+[![Upstream release](https://img.shields.io/github/v/release/bitxeno/atvloadly?label=upstream)](https://github.com/bitxeno/atvloadly/releases)
+[![Build and validation](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml)
+[![Maintainer](https://img.shields.io/badge/maintainer-robinerhardt-blue)](https://github.com/robinerhardt)
+![Supports aarch64](https://img.shields.io/badge/aarch64-yes-green.svg)
+![Supports amd64](https://img.shields.io/badge/amd64-yes-green.svg)
+
+[Home Assistant app repository](https://github.com/robinerhardt/ha-atvloadly-app) · [Original atvloadly project](https://github.com/bitxeno/atvloadly) · [Wrapper releases](https://github.com/robinerhardt/ha-atvloadly-app/releases) · [Report an issue](https://github.com/robinerhardt/ha-atvloadly-app/issues)
+
+Release badges refer to the latest published releases, not necessarily the currently installed version.
+
 An unofficial wrapper for [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly). See the [repository documentation](https://github.com/robinerhardt/ha-atvloadly-app) for installation, maintenance, and upstream credits.
 
 This app runs the pinned atvloadly release with a private D-Bus and a
@@ -52,7 +63,7 @@ If the Apple TV does not appear:
    or VLAN.
 2. Disable VPNs on the involved devices and reopen the Apple TV pairing screen.
 3. Restart both the Apple TV and the app.
-4. Check the app log for `Avahi discovery started` and entries containing
+4. Check the app log for `Starting private Avahi browser` and entries containing
    `_remotepairing-manual-pairing._tcp`.
 5. Confirm that no other service is using TCP port 5533.
 
@@ -60,3 +71,7 @@ Do not enable `full_access` or additional capabilities as a first
 troubleshooting step. This app does not require them. Multiple mDNS stacks
 can conflict on heavily customized systems; if Avahi cannot start, the app
 reports the error in its log and exits cleanly.
+
+## Credits and licensing
+
+The Home Assistant wrapper is maintained by [Robin Erhardt](https://github.com/robinerhardt). The original atvloadly application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly) and distributed under the [AGPL-3.0 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE). Report upstream application issues to the [original project](https://github.com/bitxeno/atvloadly/issues).
