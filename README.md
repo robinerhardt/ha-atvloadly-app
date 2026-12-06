@@ -206,12 +206,11 @@ does not need to be disabled and `full_access` is not required. The upstream
 
 Renovate monitors the pinned `bitxeno/atvloadly` container image. When a new
 upstream release is available, it creates one pull request that updates the
-image tag, digest, and Home Assistant app version together. Renovate is configured to merge passing atvloadly update pull requests automatically. The current CI checks version alignment and shell syntax; it does not prove that the image starts or Apple TV pairing works.
+image tag, digest, and Home Assistant app version together. Renovate is configured to merge passing atvloadly update pull requests automatically. CI checks version alignment, shell syntax and app metadata, builds the wrapper on native amd64 and arm64 runners and runs a container startup smoke test (health endpoint, config layout and web-terminal mitigation). These checks do not replace testing inside Home Assistant OS or pairing with a physical Apple TV.
 
 When a new app version reaches `main`, GitHub Actions creates a matching
 `v<version>` tag and publishes categorized release notes. The exact upstream
-image and digest remain pinned in `atvloadly/Dockerfile` for reproducible
-builds.
+image and digest remain pinned in `atvloadly/Dockerfile` to pin the upstream application image; OS package installation can still change over time.
 
 ## Acknowledgments and licensing
 
