@@ -21,7 +21,12 @@ stop_processes() {
 
 trap 'stop_processes; exit 143' TERM INT
 
+existing_config=()
+if [[ -f /config/config.yaml || -f /data/config.yaml ]]; then
+    existing_config=(--existing-config)
+fi
 mkdir -p /config /data /run/dbus /run/avahi-daemon
+rm -f /run/atvloadly/health.json
 rm -f /run/dbus/pid /run/dbus/system_bus_socket /run/avahi-daemon/pid
 
 # Make the editable upstream configuration available in Home Assistant's
@@ -53,20 +58,13 @@ chmod 0444 /etc/machine-id
 mkdir -p /var/lib/dbus
 ln -sfn /etc/machine-id /var/lib/dbus/machine-id
 
-# Home Assistant writes validated options to /data/options.json.
-# The upstream config file remains untouched; explicit UI choices override it.
-discovery_mode=config
-if [[ -f /data/options.json ]]; then
-    discovery_mode="$(jq -er '.zeroconf // "config"' /data/options.json)"
-fi
-case "$discovery_mode" in
-    config) unset ZEROCONF_ENABLED ;;
-    enabled) export ZEROCONF_ENABLED=true ;;
-    disabled) export ZEROCONF_ENABLED=false ;;
-    *) log "Invalid zeroconf option"; exit 1 ;;
-esac
+# Use the actual Supervisor network port, simplify the discovery option and
+# pass an ephemeral config file with the selected log level to upstream.
+runtime_settings="$(python3 /configure.py "${existing_config[@]}")"
+read -r SERVICE_PORT ZEROCONF_ENABLED <<< "$runtime_settings"
+export SERVICE_PORT ZEROCONF_ENABLED
 
-if [[ "$discovery_mode" != disabled ]]; then
+if [[ "$ZEROCONF_ENABLED" == true ]]; then
 log "Starting private system D-Bus"
 dbus-daemon --system --nofork --nopidfile &
 DBUS_PID="$!"
@@ -111,7 +109,6 @@ else
     log "Automatic device discovery disabled; use manual IP pairing"
 fi
 
-export SERVICE_PORT=5533
 log "Starting atvloadly on TCP port ${SERVICE_PORT}"
 /entrypoint.sh &
 ATVLOADLY_PID="$!"

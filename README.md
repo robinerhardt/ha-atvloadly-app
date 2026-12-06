@@ -21,7 +21,7 @@ Sideload and refresh tvOS apps from your Home Assistant server. This unofficial 
 - Receive upstream container updates through automated maintenance.
 
 > [!IMPORTANT]
-> The app is experimental. Its web UI and API have no authentication of their own. Keep port 5533 restricted to trusted local clients; never expose it directly to the internet. Use only apps you are entitled to install.
+> The app is experimental. Its web UI and API have no authentication of their own. Keep the configured web port (default 5533) restricted to trusted local clients; never expose it directly to the internet. Use only apps you are entitled to install.
 
 ## Compatibility
 
@@ -72,7 +72,7 @@ If the button does not work:
 1. On the Apple TV, open **Settings > Remotes and Devices > Remote App and
    Devices** and leave this screen open.
 2. Open the atvloadly web interface from the Home Assistant app page. You can
-   also use `http://<HOME_ASSISTANT_IP>:5533`.
+   also use `http://<HOME_ASSISTANT_IP>:5533` (or your selected port).
 3. Select the Apple TV and complete the pairing process.
 4. Install a compatible tvOS IPA using a dedicated Apple Account (two-factor authentication may be required), or use your own signing certificate and matching tvOS provisioning profile. Upstream does not support app-specific passwords.
 
@@ -80,17 +80,17 @@ For external-certificate signing, automatic refresh is not available; apps expir
 
 ## Configuration and data
 
-The **Configuration** tab exposes the `zeroconf` option:
+The **Configuration** tab exposes two options and a network port:
 
-| Value | Behavior |
-| --- | --- |
-| `config` (default) | Preserve the upstream YAML discovery setting; the wrapper starts its private discovery services. |
-| `enabled` | Explicitly enable automatic Bonjour/mDNS discovery. |
-| `disabled` | Disable automatic discovery and skip private D-Bus/Avahi startup; use manual IP pairing. |
+| Setting | Default | Description |
+| --- | --- | --- |
+| Automatic device discovery | On | Discover Apple TVs over Bonjour/mDNS. Turn off for manual IP pairing. |
+| Log level | `info` | Choose `info`, `debug` or `trace`. The app's own Debug mode can override this. |
+| Web interface (Network) | 5533 | Change the actual TCP listening port. The Web UI link and health check follow the selected port. |
 
-Save and restart the app after changing this setting. TCP port 5533 is fixed because host networking is used; the ineffective port-mapping field has been removed. The Open Web UI link continues to use port 5533.
+Save and restart after changing the settings. Use an unused port (1–65535); the web service cannot be disabled by clearing the port field.
 
-Other upstream settings (such as `log.level`, `log.access_log`, or Developer Disk Image sources) remain in the editable YAML file. Storage and signing key paths should normally be left unchanged.
+The wrapper migrates old discovery settings and custom log levels from the previous YAML configuration on the first startup. Non-default new options take precedence; after migration the Home Assistant options control discovery and the log level. The editable YAML is not rewritten. Advanced settings (such as `server.listen_addr`, `log.access_log` or Developer Disk Image sources) remain in the YAML file. Storage and signing key paths should normally be left unchanged.
 
 > [!NOTE]
 > The repository was renamed from `home-assistant-atvloadly-app` to `ha-atvloadly-app`. Existing installs using the old URL may have a different Supervisor app ID. Back up the app before changing repositories; do not uninstall the existing app until its data migration has been verified.
@@ -160,8 +160,8 @@ path or trailing filename.
 
 ### The web interface does not open
 
-- Try `http://<HOME_ASSISTANT_IP>:5533` directly.
-- Confirm that TCP port 5533 is reachable from your trusted local network.
+- Try the configured port directly, e.g. `http://<HOME_ASSISTANT_IP>:5533`.
+- Confirm that the configured TCP port is reachable from your trusted local network.
 - Check the Home Assistant app log for startup errors.
 
 More detailed operating notes are available in
@@ -170,7 +170,7 @@ More detailed operating notes are available in
 ## Security
 
 atvloadly does not provide Home Assistant authentication. Never forward TCP
-port 5533 to the internet and do not expose it through an unauthenticated
+the configured port to the internet and do not expose it through an unauthenticated
 reverse proxy.
 
 The upstream project also contains an unauthenticated `/ws/tty` endpoint. This
@@ -198,12 +198,12 @@ Assistant app store:
 
 ## Technical details
 
-The wrapper uses a native Docker TCP health check on port 5533. Home Assistant's optional Watchdog can restart an unhealthy app; upstream expired signing status does not cause a restart. Security settings not explicitly requested in the app manifest retain Supervisor defaults.
+The wrapper uses a native Docker TCP health check on the selected listening address and port. Home Assistant's optional Watchdog can restart an unhealthy app; upstream expired signing status does not cause a restart. Security settings not explicitly requested in the app manifest retain Supervisor defaults.
 
 
 ### Network and ports
 
-- **TCP 5533:** web UI, API, WebSockets, and MCP endpoint.
+- **TCP 5533 (configurable):** web UI, API, WebSockets, and MCP endpoint.
 - **UDP 5353:** Avahi mDNS/Bonjour discovery through host networking.
 - **Dynamic Apple TV ports:** discovered through Bonjour and contacted directly
   by atvloadly.
