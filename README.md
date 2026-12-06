@@ -1,17 +1,23 @@
 # atvloadly for Home Assistant
 
-Run [atvloadly](https://github.com/bitxeno/atvloadly) as a third-party Home
-Assistant app and manage sideloaded apps on an Apple TV from your local
-network.
+[![Release](https://img.shields.io/github/v/release/robinerhardt/home-assistant-atvloadly-app?label=app%20release)](https://github.com/robinerhardt/home-assistant-atvloadly-app/releases/latest)
+[![Validate](https://github.com/robinerhardt/home-assistant-atvloadly-app/actions/workflows/validate.yml/badge.svg)](https://github.com/robinerhardt/home-assistant-atvloadly-app/actions/workflows/validate.yml)
+[![Home Assistant OS](https://img.shields.io/badge/Home%20Assistant-OS-blue?logo=homeassistant)](https://www.home-assistant.io/)
+[![Architectures](https://img.shields.io/badge/architecture-amd64%20%7C%20aarch64-blue)](#compatibility)
 
-This repository is designed for 64-bit Home Assistant OS installations. It
-provides local Apple TV discovery, persistent app data, safe default
-permissions, and automatic updates for new atvloadly releases.
+Sideload and refresh tvOS apps from your Home Assistant server. This unofficial community app packages [atvloadly by bitxeno](https://github.com/bitxeno/atvloadly) for Home Assistant OS. It is an independent wrapper, not the upstream atvloadly application or an official Home Assistant integration.
+
+## Highlights
+
+- Discover and pair Apple TV devices on your local network via Bonjour/mDNS.
+- Install IPA files and automatically refresh eligible Apple ID-signed apps.
+- Use multiple Apple accounts or your own signing certificate; track GitHub releases and AltStore sources (upstream features).
+- Keep application data and signing credentials across app updates.
+- Run on ARM64 or AMD64 with private D-Bus and Avahi discovery services.
+- Receive upstream container updates through automated maintenance.
 
 > [!IMPORTANT]
-> Home Assistant and the Apple TV should be on the same LAN or VLAN. The web
-> interface has no login of its own and must only be exposed to a trusted local
-> network.
+> The app is experimental. Its web UI and API have no authentication of their own. Keep port 5533 restricted to trusted local clients; never expose it directly to the internet. Use only apps you are entitled to install.
 
 ## Compatibility
 
@@ -32,7 +38,7 @@ permissions, and automatic updates for new atvloadly releases.
 
 After adding the repository:
 
-1. Open **Settings > Apps > Install app**.
+1. Open **Settings → Apps → Install app**.
 2. Select **atvloadly** and choose **Install**.
 3. Wait for the local build to finish. The first installation can take several
    minutes.
@@ -64,8 +70,9 @@ If the button does not work:
 2. Open the atvloadly web interface from the Home Assistant app page. You can
    also use `http://<HOME_ASSISTANT_IP>:5533`.
 3. Select the Apple TV and complete the pairing process.
-4. Use a separate Apple ID for signing instead of your everyday primary Apple
-   ID. atvloadly currently does not support app-specific Apple passwords.
+4. Install a compatible tvOS IPA using a dedicated Apple Account (two-factor authentication may be required), or use your own signing certificate and matching tvOS provisioning profile. Upstream does not support app-specific passwords.
+
+For external-certificate signing, automatic refresh is not available; apps expire according to the certificate and profile. See the [upstream certificate guide](https://github.com/bitxeno/atvloadly/blob/v0.8.8/docs/external-certificate.md).
 
 ## Configuration and data
 
@@ -90,10 +97,9 @@ log:
 ```
 
 Credentials, certificates, pairing information, IPA files, the database, and
-logs remain in the private `/data` directory. Home Assistant retains this data
-during updates and includes it in app backups.
+logs remain in the private `/data` directory. Home Assistant normally retains this data during updates and includes it in app backups. Keep backups private: they may contain credentials, signing keys and pairing data. Uninstalling or changing the repository URL can affect the app identity and data; back up before doing either.
 
-## Updates
+## Updates and backups
 
 Home Assistant shows an update when a new app version is available. Before
 updating:
@@ -107,8 +113,8 @@ for updates**, and refresh the page.
 
 Versions use the format `<atvloadly-version>-<app-revision>`. For example:
 
-- `0.4.11-1` is the first app release based on atvloadly 0.4.11.
-- `0.4.11-2` is a follow-up change to the Home Assistant wrapper.
+- `0.8.8-1` is the first app release based on atvloadly 0.8.8.
+- `0.8.8-2` is a follow-up change to the Home Assistant wrapper.
 
 See the [atvloadly changelog](https://github.com/bitxeno/atvloadly/releases)
 for the actual upstream changes, or the
@@ -151,7 +157,7 @@ The upstream project also contains an unauthenticated `/ws/tty` endpoint. This
 wrapper blocks the shell process used by that endpoint while keeping the
 remaining atvloadly UI and API available on the local network.
 
-Using a separate Apple ID for atvloadly is strongly recommended.
+Using a separate Apple Account for atvloadly is strongly recommended. Treat the MCP endpoint as sensitive too: it can install or refresh apps. The shell mitigation does not provide authentication or guarantee that other upstream endpoints are secure.
 
 ## Advanced installation: local app
 
@@ -172,6 +178,9 @@ Assistant app store:
 
 ## Technical details
 
+The wrapper uses a native Docker TCP health check on port 5533. Home Assistant's optional Watchdog can restart an unhealthy app; upstream expired signing status does not cause a restart. Security settings not explicitly requested in the app manifest retain Supervisor defaults.
+
+
 ### Network and ports
 
 - **TCP 5533:** web UI, API, WebSockets, and MCP endpoint.
@@ -191,22 +200,22 @@ Assistant app store:
 | AppArmor | `true` | Standard container isolation remains enabled. |
 | Ingress | `false` | The upstream frontend uses absolute `/api` and `/ws` paths and does not work reliably under an Ingress subpath. |
 
-The upstream Docker example requests `seccomp:unconfined`. Home Assistant
-Supervisor already starts app containers with this setting, so protection mode
-does not need to be disabled and `full_access` is not required. The upstream
+The upstream Docker example requests `seccomp:unconfined`. The CI startup test uses that setting; the wrapper does not request full access or require disabling Home Assistant protection mode. Supervisor behavior should still be verified on a real HA OS installation. The upstream
 `usbmuxd2` process runs with `--nousb`; no USB devices are passed through.
 
 ## Automated maintenance
 
 Renovate monitors the pinned `bitxeno/atvloadly` container image. When a new
 upstream release is available, it creates one pull request that updates the
-image tag, digest, and Home Assistant app version together. Passing atvloadly
-update pull requests are merged automatically.
+image tag, digest, and Home Assistant app version together. Renovate is configured to merge passing atvloadly update pull requests automatically. CI checks version alignment, shell syntax and app metadata, builds the wrapper on native amd64 and arm64 runners and runs a container startup smoke test (health endpoint, config layout and web-terminal mitigation). These checks do not replace testing inside Home Assistant OS or pairing with a physical Apple TV.
 
 When a new app version reaches `main`, GitHub Actions creates a matching
 `v<version>` tag and publishes categorized release notes. The exact upstream
-image and digest remain pinned in `atvloadly/Dockerfile` for reproducible
-builds.
+image and digest remain pinned in `atvloadly/Dockerfile` to pin the upstream application image; OS package installation can still change over time.
+
+## Acknowledgments and licensing
+
+The upstream application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly). Its source and [AGPL-3.0 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE) are available upstream; the precise image version and digest are recorded in [the Dockerfile](atvloadly/Dockerfile). Thanks also to the upstream [Impactor](https://github.com/claration/Impactor), [idevice](https://github.com/jkcoxson/idevice), [usbmuxd2](https://github.com/tihmstar/usbmuxd2) and Home Assistant communities. This repository provides the Home Assistant packaging and startup scripts. No separate wrapper license has been declared yet.
 
 ## Project scope
 

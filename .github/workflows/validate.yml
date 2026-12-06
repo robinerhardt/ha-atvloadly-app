@@ -33,3 +33,61 @@ jobs:
 
           bash -n atvloadly/run.sh
           sh -n atvloadly/disable-web-terminal.sh
+
+  app-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Home Assistant app metadata lint
+        uses: frenck/action-addon-linter@v2.21
+        with:
+          path: ./atvloadly
+
+  build:
+    name: Build and smoke test (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build pinned upstream image
+        env:
+          APP_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          version="$(sed -nE 's/^version: "([^"]+)"$/\1/p' atvloadly/config.yaml)"
+          docker build --build-arg BUILD_VERSION="$version" --build-arg BUILD_ARCH="$APP_ARCH" -t atvloadly-ci:local atvloadly
+          test "$(docker image inspect -f '{{ index .Config.Labels "io.hass.arch" }}' atvloadly-ci:local)" = "$APP_ARCH"
+          test "$(docker image inspect -f '{{ index .Config.Labels "io.hass.version" }}' atvloadly-ci:local)" = "$version"
+      - name: Start container and verify local health endpoint
+        run: |
+          set -euo pipefail
+          trap 'docker logs atvloadly-ci || true; docker rm -f atvloadly-ci || true' EXIT
+          docker run -d --name atvloadly-ci --network host --security-opt seccomp=unconfined atvloadly-ci:local
+          for i in {1..60}; do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:5533/healthcheck; then
+              break
+            fi
+            test "$(docker inspect -f '{{.State.Running}}' atvloadly-ci)" = true
+            sleep 2
+          done
+          curl --silent --show-error --fail --max-time 5 http://127.0.0.1:5533/healthcheck
+          for i in {1..30}; do
+            if [[ "$(docker inspect -f '{{.State.Health.Status}}' atvloadly-ci)" == healthy ]]; then break; fi
+            sleep 2
+          done
+          test "$(docker inspect -f '{{.State.Health.Status}}' atvloadly-ci)" = healthy
+          docker exec atvloadly-ci test -L /data/config.yaml
+          docker exec atvloadly-ci test -f /config/config.yaml
+          set +e
+          docker exec atvloadly-ci /usr/local/sbin/bash -c 'exit 0'
+          status=$?
+          set -e
+          test "$status" = 126

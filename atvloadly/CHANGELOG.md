@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.8-2
+
+- Use Docker's native TCP health check instead of the legacy app watchdog URL.
+- Rely on Supervisor's secure defaults for redundant app metadata.
+- Add app metadata lint, native amd64/aarch64 builds and container startup checks.
+- Update installation, signing, backup and security documentation.
+- Keep atvloadly 0.8.8, the app slug, data paths and upstream image digest unchanged.
+
 ## 0.8.8-1
 
 <!-- Release notes generated using configuration in .github/release.yml at 43ddf7ae73a87a691f28031ffb20da485f3495e1 -->

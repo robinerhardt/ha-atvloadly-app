@@ -32,4 +32,9 @@ RUN chmod 0755 /usr/local/sbin/bash /run-app.sh
 
 EXPOSE 5533/tcp
 
+# Check that the local TCP listener is alive. Upstream /healthcheck may return
+# 503 when a signed app expires; that condition should not restart the wrapper.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD ["/bin/bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5533"]
+
 ENTRYPOINT ["/run-app.sh"]
