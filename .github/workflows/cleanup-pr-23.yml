@@ -1,0 +1,28 @@
+name: Clean up merged rename branch
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup-pr-23.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: fix/rename-and-options
+      EXPECTED_SHA: d9a597b28cf3ad3c5914c57ea45dbd1b9d278ed9
+      MERGE_SHA: 79efb85ab63b3699c05b2e7d5149b545952c8678
+    steps:
+      - name: Delete only the verified merged branch
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/23" --jq .merged)" = true
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/23" --jq .merge_commit_sha)" = "$MERGE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pulls/23" --jq .head.sha)" = "$EXPECTED_SHA"
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BRANCH" --jq .object.sha)"
+          test "$sha" = "$EXPECTED_SHA"
+          gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH"
