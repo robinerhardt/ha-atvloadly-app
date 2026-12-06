@@ -25,11 +25,13 @@ same local network through Bonjour/mDNS.
 3. The Apple TV should appear as an available pairing device in atvloadly.
 4. Install a compatible tvOS IPA using a dedicated Apple Account (two-factor authentication may be required), or use an external signing certificate and matching tvOS provisioning profile. External-certificate-signed apps do not refresh automatically.
 
-The web UI is available at `http://<HOME_ASSISTANT_IP>:5533`.
+The web UI is available at `http://<HOME_ASSISTANT_IP>:5533` by default, or your configured port.
 
 ## Configuration
 
-In the Home Assistant Configuration tab, set `zeroconf` to `config` (respect the upstream YAML setting), `enabled` (force automatic discovery) or `disabled` (manual IP pairing; no private discovery services). Restart after saving. Port 5533 is fixed because the app uses host networking.
+In the Home Assistant **Configuration** tab, use the Automatic device discovery switch (on by default) and select the Log level (info, debug or trace). Under Network, choose the web interface port (default 5533). Save and restart after changes. The Web UI link and health check follow the selected port. Do not clear the port; choose an unused TCP port instead.
+
+Previous discovery and custom log-level settings are migrated on first startup; explicit non-default new settings take precedence. The editable upstream YAML is not overwritten. Discovery and log level are controlled by the Home Assistant options after migration. The upstream application's own Debug mode may override the selected log level.
 
 ## Configuration file
 
@@ -47,7 +49,7 @@ Create a Home Assistant app backup before updating or uninstalling. Keep backups
 
 ## Security
 
-- TCP port 5533, including the web UI, API and MCP endpoint, must only be reachable from trusted clients. Do not configure an
+- The configured TCP port, including the web UI, API and MCP endpoint, must only be reachable from trusted clients. Do not configure an
   internet-facing port forward.
 - atvloadly does not include Home Assistant authentication for its web UI.
 - This app prevents the upstream web-terminal endpoint from starting a shell through the bundled mitigation. It does not add authentication to the other endpoints.
@@ -65,7 +67,7 @@ If the Apple TV does not appear:
 3. Restart both the Apple TV and the app.
 4. Check the app log for `Starting private Avahi browser` and entries containing
    `_remotepairing-manual-pairing._tcp`.
-5. Confirm that no other service is using TCP port 5533.
+5. Confirm that no other service is using the configured TCP port.
 
 Do not enable `full_access` or additional capabilities as a first
 troubleshooting step. This app does not require them. Multiple mDNS stacks

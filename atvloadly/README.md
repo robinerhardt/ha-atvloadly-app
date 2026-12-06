@@ -28,6 +28,6 @@ This unofficial Home Assistant OS app packages [atvloadly by bitxeno](https://gi
 
 ## Security
 
-The web interface runs on TCP port 5533 and has no authentication of its own. Restrict it to trusted local clients; never expose it directly to the internet.
+The web interface runs on a configurable TCP port (default 5533) and has no authentication of its own. Restrict it to trusted local clients; never expose it directly to the internet.
 
 See the **Documentation** tab for usage, configuration, backups and troubleshooting. The release badges indicate the latest published versions, not necessarily the version installed on this device.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.8-4
+
+- Simplify automatic discovery to a switch and migrate the prior discovery setting.
+- Add Info, Debug and Trace log-level options without modifying the original YAML.
+- Restore configurable Web UI port via the app's own Supervisor API and adapt the health check.
+- Test legacy options, custom port and manual-IP operation on both supported architectures.
+- Keep the existing app identity, pinned upstream image and persistent data paths.
+
 ## 0.8.8-3
 
 - Update repository URLs following the rename to `ha-atvloadly-app`.

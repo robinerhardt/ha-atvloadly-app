@@ -32,6 +32,7 @@ jobs:
           test "${app_upstream_version}" = "${image_version}"
 
           bash -n atvloadly/run.sh
+          python3 -m py_compile atvloadly/configure.py
           sh -n atvloadly/disable-web-terminal.sh
 
   app-lint:
@@ -96,14 +97,14 @@ jobs:
           set -euo pipefail
           tmp=$(mktemp -d)
           trap 'docker logs atvloadly-manual || true; docker rm -f atvloadly-manual || true; rm -rf "$tmp"' EXIT
-          printf '%s\n' '{"zeroconf":"disabled"}' > "$tmp/options.json"
-          docker run -d --name atvloadly-manual --network host --security-opt seccomp=unconfined -v "$tmp/options.json:/data/options.json:ro" atvloadly-ci:local
+          printf '%s\n' '{"automatic_discovery":false,"log_level":"debug"}' > "$tmp/options.json"
+          docker run -d --name atvloadly-manual --network host --security-opt seccomp=unconfined -e SERVICE_PORT=15533 -v "$tmp/options.json:/data/options.json:ro" atvloadly-ci:local
           for i in {1..60}; do
-            if curl --silent --fail --max-time 2 http://127.0.0.1:5533/healthcheck; then break; fi
+            if curl --silent --fail --max-time 2 http://127.0.0.1:15533/healthcheck; then break; fi
             test "$(docker inspect -f '{{.State.Running}}' atvloadly-manual)" = true
             sleep 2
           done
-          curl --silent --show-error --fail --max-time 5 http://127.0.0.1:5533/healthcheck
+          curl --silent --show-error --fail --max-time 5 http://127.0.0.1:15533/healthcheck
           docker logs atvloadly-manual > "$tmp/container.log" 2>&1
           grep -Fq 'Automatic device discovery disabled' "$tmp/container.log"
           if grep -Fq 'Starting private system D-Bus' "$tmp/container.log"; then
@@ -111,3 +112,7 @@ jobs:
             exit 1
           fi
           docker exec atvloadly-manual sh -c 'test ! -S /run/dbus/system_bus_socket'
+          docker exec atvloadly-manual python3 /configure.py --healthcheck
+          docker exec atvloadly-manual python3 -c 'import yaml; assert yaml.safe_load(open("/run/atvloadly/config.yaml"))["log"]["level"] == "debug"; assert "level" not in yaml.safe_load(open("/config/config.yaml"))["log"]'
+      - name: Test option migration and Supervisor port resolution
+        run: docker run --rm --entrypoint python3 -v "$PWD/atvloadly/tests:/tests:ro" atvloadly-ci:local /tests/test_configure.py

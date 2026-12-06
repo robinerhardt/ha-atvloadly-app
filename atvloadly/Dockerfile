@@ -17,24 +17,31 @@ ENV SERVICE_PORT="5533" \
 
 # atvloadly's Linux discovery implementation talks to Avahi through D-Bus.
 # Keep both services inside the container instead of exposing the host D-Bus.
-RUN apt-get update \
+RUN chmod 1777 /tmp \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         avahi-daemon \
-        dbus jq \
+        dbus python3 python3-yaml \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 COPY avahi-daemon.conf /etc/avahi/avahi-daemon.conf
 COPY disable-web-terminal.sh /usr/local/sbin/bash
 COPY run.sh /run-app.sh
+COPY configure.py /configure.py
 
-RUN chmod 0755 /usr/local/sbin/bash /run-app.sh
+# Keep the upstream entrypoint's data/bootstrap steps; only switch its config
+# input to the generated runtime copy. Fail the build if upstream changes it.
+RUN chmod 0755 /usr/local/sbin/bash /run-app.sh \
+    && grep -Fq -- '-c /data/config.yaml' /entrypoint.sh \
+    && sed -i 's@-c /data/config.yaml@-c /run/atvloadly/config.yaml@' /entrypoint.sh
 
 EXPOSE 5533/tcp
 
 # Check that the local TCP listener is alive. Upstream /healthcheck may return
 # 503 when a signed app expires; that condition should not restart the wrapper.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-    CMD ["/bin/bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5533"]
+    CMD ["python3", "/configure.py", "--healthcheck"]
 
 ENTRYPOINT ["/run-app.sh"]

@@ -1,4 +1,9 @@
 configuration:
-  zeroconf:
+  automatic_discovery:
     name: Automatic device discovery
-    description: Respect the upstream configuration, explicitly enable Bonjour discovery, or disable it for manual IP pairing.
+    description: Discover Apple TVs over Bonjour/mDNS. Turn off to pair manually by IP.
+  log_level:
+    name: Log level
+    description: Info is recommended. Debug and Trace produce more detailed logs.
+network:
+  5533/tcp: Web interface and API (TCP)

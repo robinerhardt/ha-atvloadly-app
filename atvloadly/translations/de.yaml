@@ -1,4 +1,9 @@
 configuration:
-  zeroconf:
+  automatic_discovery:
     name: Automatische Geräteerkennung
-    description: Einstellung aus der Konfigurationsdatei übernehmen, Bonjour aktivieren oder für manuelle IP-Kopplung deaktivieren.
+    description: Apple TVs über Bonjour/mDNS erkennen. Ausschalten für die manuelle Kopplung per IP.
+  log_level:
+    name: Protokollstufe
+    description: Info ist empfohlen. Debug und Trace erzeugen ausführlichere Protokolle.
+network:
+  5533/tcp: Weboberfläche und API (TCP)
