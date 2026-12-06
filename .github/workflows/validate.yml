@@ -104,5 +104,10 @@ jobs:
             sleep 2
           done
           curl --silent --show-error --fail --max-time 5 http://127.0.0.1:5533/healthcheck
-          docker logs atvloadly-manual 2>&1 | grep -q 'Automatic device discovery disabled'
+          docker logs atvloadly-manual > "$tmp/container.log" 2>&1
+          grep -Fq 'Automatic device discovery disabled' "$tmp/container.log"
+          if grep -Fq 'Starting private system D-Bus' "$tmp/container.log"; then
+            echo 'Private D-Bus unexpectedly started in manual-IP mode' >&2
+            exit 1
+          fi
           docker exec atvloadly-manual sh -c 'test ! -S /run/dbus/system_bus_socket'
