@@ -1,5 +1,7 @@
 # atvloadly for Home Assistant OS
 
+An unofficial wrapper for [bitxeno/atvloadly](https://github.com/bitxeno/atvloadly). See the [repository documentation](https://github.com/robinerhardt/home-assistant-atvloadly-app) for installation, maintenance, and upstream credits.
+
 This app runs the pinned atvloadly release with a private D-Bus and a
 query-only Avahi service. This allows atvloadly to discover Apple TVs on the
 same local network through Bonjour/mDNS.
@@ -10,8 +12,7 @@ same local network through Bonjour/mDNS.
 2. On the Apple TV, open **Settings > Remotes and Devices > Remote App and
    Devices** and leave this screen open.
 3. The Apple TV should appear as an available pairing device in atvloadly.
-4. Use a separate Apple ID for signing rather than your everyday primary Apple
-   ID.
+4. Install a compatible tvOS IPA using a dedicated Apple Account (two-factor authentication may be required), or use an external signing certificate and matching tvOS provisioning profile. External-certificate-signed apps do not refresh automatically.
 
 The web UI is available at `http://<HOME_ASSISTANT_IP>:5533`.
 
@@ -25,13 +26,16 @@ For a local installation, the folder is named `local_atvloadly`.
 Stop the app before editing `config.yaml` and start it again afterward. Other
 runtime data remains in the private app data directory.
 
+## Updates and backups
+
+Create a Home Assistant app backup before updating or uninstalling. Keep backups private because they may contain signing keys, credentials and pairing data. Do not change the repository URL just to rename the project: the app identity and data may be affected.
+
 ## Security
 
-- TCP port 5533 must only be reachable from a trusted LAN. Do not configure an
+- TCP port 5533, including the web UI, API and MCP endpoint, must only be reachable from trusted clients. Do not configure an
   internet-facing port forward.
 - atvloadly does not include Home Assistant authentication for its web UI.
-- This app prevents the upstream web-terminal endpoint from starting a
-  shell.
+- This app prevents the upstream web-terminal endpoint from starting a shell through the bundled mitigation. It does not add authentication to the other endpoints.
 - Apple ID data, pairing files, certificates, IPA files, SQLite data, and logs
   are stored in the private `/data` app directory. The private data and public
   app configuration are included in app backups.
