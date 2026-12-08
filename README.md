@@ -92,10 +92,6 @@ Save and restart after changing the settings. Use an unused port (1–65535); th
 
 The wrapper migrates old discovery settings and custom log levels from the previous YAML configuration on the first startup. Non-default new options take precedence; after migration the Home Assistant options control discovery and the log level. The editable YAML is not rewritten. Advanced settings (such as `server.listen_addr`, `log.access_log` or Developer Disk Image sources) remain in the YAML file. Storage and signing key paths should normally be left unchanged.
 
-> [!NOTE]
-> The repository was renamed from `home-assistant-atvloadly-app` to `ha-atvloadly-app`. Existing installs using the old URL may have a different Supervisor app ID. Back up the app before changing repositories; do not uninstall the existing app until its data migration has been verified.
-
-
 The app creates a user-editable atvloadly configuration file here:
 
 ```text
