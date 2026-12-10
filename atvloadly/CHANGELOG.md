@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.9-1
+
+<!-- Release notes generated using configuration in .github/release.yml at 28f9930c434ed9091f54c8bc650e651a084f0625 -->
+
+## What's Changed
+### ⬆️ Dependency updates
+* ⬆️ Update atvloadly release to v0.8.9 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/25
+
+
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.8-4...v0.8.9-1
+
 ## 0.8.8-4
 
 - Simplify automatic discovery to a switch and migrate the prior discovery setting.
