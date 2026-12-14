@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0-1
+
+<!-- Release notes generated using configuration in .github/release.yml at 1693b5368471858faadc65ff526cffa91ebed0fd -->
+
+## What's Changed
+### ⬆️ Dependency updates
+* ⬆️ Update atvloadly release to v0.9.0 by @renovate[bot] in https://github.com/robinerhardt/ha-atvloadly-app/pull/26
+
+
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.8.9-1...v0.9.0-1
+
 ## 0.8.9-1
 
 <!-- Release notes generated using configuration in .github/release.yml at 28f9930c434ed9091f54c8bc650e651a084f0625 -->
