@@ -8,6 +8,7 @@
 [![Validate](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml/badge.svg)](https://github.com/robinerhardt/ha-atvloadly-app/actions/workflows/validate.yml)
 [![Home Assistant OS](https://img.shields.io/badge/Home%20Assistant-OS-blue?logo=homeassistant)](https://www.home-assistant.io/)
 [![Architectures](https://img.shields.io/badge/architecture-amd64%20%7C%20aarch64-blue)](#compatibility)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 
 Sideload and refresh tvOS apps from your Home Assistant server. This unofficial community app packages [atvloadly by bitxeno](https://github.com/bitxeno/atvloadly) for Home Assistant OS. It is an independent wrapper, not the upstream atvloadly application or an official Home Assistant integration.
 
@@ -231,9 +232,24 @@ image and digest remain pinned in `atvloadly/Dockerfile` to pin the upstream app
 
 ## Acknowledgments and licensing
 
-The upstream application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly). Its source and [AGPL-3.0 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE) are available upstream; the precise image version and digest are recorded in [the Dockerfile](atvloadly/Dockerfile). Thanks also to the upstream [Impactor](https://github.com/claration/Impactor), [idevice](https://github.com/jkcoxson/idevice), [usbmuxd2](https://github.com/tihmstar/usbmuxd2) and Home Assistant communities. This repository provides the Home Assistant packaging and startup scripts. No separate wrapper license has been declared yet.
+The Home Assistant wrapper is licensed under [GNU AGPL-3.0-only](LICENSE).
+The original application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly),
+under its own [AGPL v3 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE).
+Thanks also to the upstream [Impactor](https://github.com/claration/Impactor),
+[idevice](https://github.com/jkcoxson/idevice), [usbmuxd2](https://github.com/tihmstar/usbmuxd2)
+and Home Assistant communities.
 
-The app icon and logo both use the original [atvloadly v0.8.8 logo](https://github.com/bitxeno/atvloadly/blob/v0.8.8/docs/preview/logo.png), unchanged, for consistent branding in Home Assistant.
+**Source code:** Download the [wrapper release](https://github.com/robinerhardt/ha-atvloadly-app/releases)
+matching your installed app version and the [upstream release](https://github.com/bitxeno/atvloadly/releases)
+matching its pinned image tag in the [Dockerfile](atvloadly/Dockerfile).
+See [third-party notices and corresponding source instructions](atvloadly/THIRD_PARTY_NOTICES.md)
+for exact version selection, upstream modifications, container license files
+and distribution requirements.
+
+The app icon and logo use the original
+[atvloadly v0.8.8 logo](https://github.com/bitxeno/atvloadly/blob/v0.8.8/docs/preview/logo.png),
+unchanged, with credit to the upstream project. The software license does not
+grant additional trademark rights.
 
 ## Project scope
 

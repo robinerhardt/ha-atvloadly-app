@@ -74,6 +74,19 @@ troubleshooting step. This app does not require them. Multiple mDNS stacks
 can conflict on heavily customized systems; if Avahi cannot start, the app
 reports the error in its log and exits cleanly.
 
-## Credits and licensing
+## Credits, license and source code
 
-The Home Assistant wrapper is maintained by [Robin Erhardt](https://github.com/robinerhardt). The original atvloadly application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly) and distributed under the [AGPL-3.0 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE). Report upstream application issues to the [original project](https://github.com/bitxeno/atvloadly/issues).
+The Home Assistant wrapper is maintained by [Robin Erhardt](https://github.com/robinerhardt)
+and licensed under [GNU AGPL-3.0-only](https://github.com/robinerhardt/ha-atvloadly-app/blob/main/LICENSE).
+The original atvloadly application is developed by [bitxeno and contributors](https://github.com/bitxeno/atvloadly)
+and retains its [AGPL v3 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE).
+
+Obtain the source free of charge from the [wrapper releases](https://github.com/robinerhardt/ha-atvloadly-app/releases)
+and [upstream releases](https://github.com/bitxeno/atvloadly/releases).
+Select the wrapper release that matches your installed version; its Dockerfile
+records the precise upstream image tag and digest. See
+[third-party notices and corresponding source instructions](https://github.com/robinerhardt/ha-atvloadly-app/blob/main/atvloadly/THIRD_PARTY_NOTICES.md)
+for details. License and source information is also included in the installed
+container under `/usr/share/doc/ha-atvloadly-app/`.
+
+Report upstream application issues to the [original project](https://github.com/bitxeno/atvloadly/issues).

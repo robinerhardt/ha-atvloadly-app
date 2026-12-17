@@ -31,6 +31,8 @@ jobs:
           [[ "${app_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[1-9][0-9]*$ ]]
           test "${app_upstream_version}" = "${image_version}"
 
+          cmp LICENSE atvloadly/LICENSE
+          test -s atvloadly/THIRD_PARTY_NOTICES.md
           bash -n atvloadly/run.sh
           python3 -m py_compile atvloadly/configure.py
           sh -n atvloadly/disable-web-terminal.sh
@@ -67,6 +69,16 @@ jobs:
           docker build --build-arg BUILD_VERSION="$version" --build-arg BUILD_ARCH="$APP_ARCH" -t atvloadly-ci:local atvloadly
           test "$(docker image inspect -f '{{ index .Config.Labels "io.hass.arch" }}' atvloadly-ci:local)" = "$APP_ARCH"
           test "$(docker image inspect -f '{{ index .Config.Labels "io.hass.version" }}' atvloadly-ci:local)" = "$version"
+          test "$(docker image inspect -f '{{ index .Config.Labels "org.opencontainers.image.licenses" }}' atvloadly-ci:local)" = "AGPL-3.0-only"
+          docker run --rm --entrypoint sh atvloadly-ci:local -c '
+            set -eu
+            docs=/usr/share/doc/ha-atvloadly-app
+            test -s "$docs/LICENSE"
+            test -s "$docs/THIRD_PARTY_NOTICES.md"
+            grep -Fq "Home Assistant wrapper source: https://github.com/robinerhardt/ha-atvloadly-app/tree/v$1" "$docs/SOURCE.txt"
+            grep -Fq "Upstream source: https://github.com/bitxeno/atvloadly/tree/v${1%%-*}" "$docs/SOURCE.txt"
+            grep -Fq "Modified by the Home Assistant wrapper" /entrypoint.sh
+          ' sh "$version"
       - name: Start container and verify local health endpoint
         run: |
           set -euo pipefail
