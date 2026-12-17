@@ -1,6 +1,7 @@
 ARG BUILD_FROM="bitxeno/atvloadly:v0.9.1@sha256:b9a15827ded44b8dd190e8ba408e381b1b736260b6c5b59457a38a7501f4c6d3"
 FROM ${BUILD_FROM}
 
+ARG BUILD_FROM
 ARG BUILD_VERSION
 ARG BUILD_ARCH
 
@@ -9,7 +10,8 @@ LABEL \
     io.hass.type="app" \
     io.hass.arch="${BUILD_ARCH}" \
     org.opencontainers.image.title="atvloadly Home Assistant App" \
-    org.opencontainers.image.source="https://github.com/robinerhardt/ha-atvloadly-app"
+    org.opencontainers.image.source="https://github.com/robinerhardt/ha-atvloadly-app" \
+    org.opencontainers.image.licenses="AGPL-3.0-only"
 
 ENV SERVICE_PORT="5533" \
     DBUS_SYSTEM_BUS_ADDRESS="unix:path=/run/dbus/system_bus_socket" \
@@ -26,6 +28,19 @@ RUN chmod 1777 /tmp \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
+# Ship the license and source information with the locally built image.
+COPY LICENSE THIRD_PARTY_NOTICES.md /usr/share/doc/ha-atvloadly-app/
+RUN upstream_ref="${BUILD_FROM#bitxeno/atvloadly:}" \
+    && upstream_ref="${upstream_ref%@*}" \
+    && wrapper_source="https://github.com/robinerhardt/ha-atvloadly-app" \
+    && if [ -n "${BUILD_VERSION}" ]; then wrapper_source="${wrapper_source}/tree/v${BUILD_VERSION}"; fi \
+    && printf '%s\n' \
+        "Home Assistant wrapper source: ${wrapper_source}" \
+        "Upstream image: ${BUILD_FROM}" \
+        "Upstream source: https://github.com/bitxeno/atvloadly/tree/${upstream_ref}" \
+        "See LICENSE and THIRD_PARTY_NOTICES.md in this directory." \
+        > /usr/share/doc/ha-atvloadly-app/SOURCE.txt
+
 COPY avahi-daemon.conf /etc/avahi/avahi-daemon.conf
 COPY disable-web-terminal.sh /usr/local/sbin/bash
 COPY run.sh /run-app.sh
@@ -35,7 +50,8 @@ COPY configure.py /configure.py
 # input to the generated runtime copy. Fail the build if upstream changes it.
 RUN chmod 0755 /usr/local/sbin/bash /run-app.sh \
     && grep -Fq -- '-c /data/config.yaml' /entrypoint.sh \
-    && sed -i 's@-c /data/config.yaml@-c /run/atvloadly/config.yaml@' /entrypoint.sh
+    && sed -i 's@-c /data/config.yaml@-c /run/atvloadly/config.yaml@' /entrypoint.sh \
+    && sed -i '2i# Modified by the Home Assistant wrapper (documented 2026-12-17): runtime configuration path.' /entrypoint.sh
 
 EXPOSE 5533/tcp
 
