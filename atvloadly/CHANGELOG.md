@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.1-2
+
+<!-- Release notes generated using configuration in .github/release.yml at aafc973113b8468f18d78ea2212b2152f51c27d1 -->
+
+## What's Changed
+### Other changes
+* fix: add AGPL licensing and corresponding source notices by @robinerhardt in https://github.com/robinerhardt/ha-atvloadly-app/pull/28
+
+
+**Full Changelog**: https://github.com/robinerhardt/ha-atvloadly-app/compare/v0.9.1-1...v0.9.1-2
+
 ## 0.9.1-1
 
 <!-- Release notes generated using configuration in .github/release.yml at 638f69d0ae9c10eb43053560b86ac34f48def6ff -->
