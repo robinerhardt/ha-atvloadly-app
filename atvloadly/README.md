@@ -31,3 +31,9 @@ This unofficial Home Assistant OS app packages [atvloadly by bitxeno](https://gi
 The web interface runs on a configurable TCP port (default 5533) and has no authentication of its own. Restrict it to trusted local clients; never expose it directly to the internet.
 
 See the **Documentation** tab for usage, configuration, backups and troubleshooting. The release badges indicate the latest published versions, not necessarily the version installed on this device.
+
+## License and source code
+
+The Home Assistant wrapper is licensed under [GNU AGPL-3.0-only](https://github.com/robinerhardt/ha-atvloadly-app/blob/main/LICENSE).
+The upstream application retains its [AGPL v3 license](https://github.com/bitxeno/atvloadly/blob/master/LICENSE).
+Download the [wrapper release](https://github.com/robinerhardt/ha-atvloadly-app/releases) matching your installed app version and the [upstream release](https://github.com/bitxeno/atvloadly/releases) matching its image tag. See [corresponding source and third-party notices](https://github.com/robinerhardt/ha-atvloadly-app/blob/main/atvloadly/THIRD_PARTY_NOTICES.md) for details.
